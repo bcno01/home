@@ -1,2 +1,5 @@
 # Windows のバッチファイルは CRLF で取り出す
 *.bat text eol=crlf
+
+# 配布元のままの部品は、改行の自動変換で中身が変わらないようにする
+tools/*/vendor/** -text

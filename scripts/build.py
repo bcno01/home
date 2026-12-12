@@ -860,6 +860,13 @@ TOOLS = [
      "foot": ["ファイルは、端末の外に出ません。曲名・アーティスト名などのタグや、画像の撮影情報(EXIF)は、変換後のファイルには残りません。",
               "アニメーション GIF は、最初のコマだけの画像になります。M4A・Opus・AVIF は、お使いのブラウザの機能で作るので、対応していないブラウザでは、選べません。",
               'MP3 への変換には、<a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener">lamejs</a>(LGPL-3.0)を使っています。']},
+    {"id": "score", "title": "Score Maker",
+     "lead": "MIDI や歌声合成のファイルから楽譜を作って、PDF で保存します。",
+     "desc": "MIDI・Synthesizer V(svp)・VOCALOID(vsqx・vpr)・UTAU(ust)・CeVIO(ccs)のファイルから、メロディ譜や総譜を作り、PDF で保存するツール。調号・拍子・音部記号・用紙などを選べる。ブラウザの中だけで動き、ファイルは外部に送信されません。",
+     "tags": ["楽譜", "MIDI", "歌声合成"],
+     "foot": ['ファイルは、端末の外に出ません。ソースコード: <a href="https://github.com/bcno01/score_maker_web" target="_blank" rel="noopener">GitHub</a>',
+              '楽譜の描画には <a href="https://github.com/rism-digital/verovio/tree/version-6.4.1" target="_blank" rel="noopener">Verovio 6.4.1</a>'
+              '(<a href="licenses/verovio-COPYING.LESSER.txt" target="_blank" rel="noopener">LGPL-3.0</a>・<a href="licenses/verovio-COPYING.txt" target="_blank" rel="noopener">GPL-3.0</a>)を、そのまま使っています。']},
 ]
 
 
@@ -874,7 +881,7 @@ def render_tools_panel(tools):
     cards = "".join('<a class="tool-card" href="tools/%s/"><b>%s</b><span class="tool-lead">%s</span><i class="tool-tags">%s</i></a>'
                     % (esc(t["id"]), esc(t["title"]), esc(t["lead"]), "".join("<em>%s</em>" % esc(x) for x in t["tags"])) for t in tools)
     return ('<section class="rpanel" id="tools" aria-label="Tools"><h2 class="ptitle">Tools</h2>'
-            '<p class="note">ブラウザの中だけで動く、音楽制作のためのツールです。音声ファイルは、外部に送信されません。</p>'
+            '<p class="note">ブラウザの中だけで動く、音楽制作のためのツールです。ファイルは、外部に送信されません。</p>'
             '<div class="tool-list">%s</div></section>' % cards)
 
 
