@@ -652,6 +652,26 @@ def import_youtube(imp, cfg):
                    ["YouTube: https://www.youtube.com/watch?v=" + vid] + ["%s: %s" % m for m in mats])
 
 
+def import_project_playlist(imp, cfg):
+    """project-playlist:(関わらせて頂いた作品のプレイリスト)の、まだサイトにない動画を、案件として追加する。
+    消した作品(取り込み済みの記録がある)は、もう一度追加しない。プレイリストは、先頭100本まで"""
+    import add_youtube  # 相互に読み込むので、使うときに読み込む
+    pl = add_youtube.playlist_id(cfg["project-playlist"])
+    if not pl:
+        print("  ! 設定/import.txt の project-playlist: には、プレイリストのURLを指定してください")
+        return
+    title, vids = add_youtube.playlist_videos(pl)
+    if not vids:
+        print("  ! project-playlist のプレイリストから、動画を読み取れませんでした(非公開か、YouTube のページの形が変わった可能性があります)")
+        return
+    new = [v for v in vids if not imp.known("youtube-" + v, v)]
+    print("  案件のプレイリスト「%s」: %d 本(まだサイトにない動画 %d 本)" % (title, len(vids), len(new)))
+    add_youtube.EXCLUDE[:] = [w.strip().lower() for w in re.split(r"[,、]", cfg.get("youtube-exclude", "")) if w.strip()]
+    for vid in new:
+        add_youtube.add(imp, vid, bulk=True, wtype="project")
+        time.sleep(0.4)
+
+
 def summary_text(imp, base_url):
     """新作などの取り込み結果を、通知用の文章(Markdown)にする。通知するものがなければ空"""
     base = base_url.rstrip("/")
@@ -682,7 +702,7 @@ def main():
     cfg = build.parse_info(cfg_path.read_text(encoding="utf-8"))[0] if cfg_path.exists() else {}
     WORKS.mkdir(exist_ok=True)
     imp = Importer(dry)
-    for name, fn in (("apple", import_apple), ("youtube", import_youtube), ("spotify", import_spotify), ("booth", import_booth), ("stores", import_stores)):
+    for name, fn in (("apple", import_apple), ("youtube", import_youtube), ("project-playlist", import_project_playlist), ("spotify", import_spotify), ("booth", import_booth), ("stores", import_stores)):
         if cfg.get(name):
             try:
                 fn(imp, cfg)
