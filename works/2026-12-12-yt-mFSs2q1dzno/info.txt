@@ -1,0 +1,7 @@
+title: Bad Apple!!-MRD_Remix 【Meringue Doll】
+date: 2026-12-12
+type: project
+source: youtube-mFSs2q1dzno
+auto: yes
+links:
+YouTube: https://www.youtube.com/watch?v=mFSs2q1dzno

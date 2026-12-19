@@ -1,0 +1,7 @@
+title: 【東方vocal MV】ひとりぼっちグランギニョル(原曲：U.N.オーエンは彼女なのか？)【Meringue Doll】
+date: 2026-12-19
+type: project
+source: youtube-d8QXxUX8FmI
+auto: yes
+links:
+YouTube: https://www.youtube.com/watch?v=d8QXxUX8FmI

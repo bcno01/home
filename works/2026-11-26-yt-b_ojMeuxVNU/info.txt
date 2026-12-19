@@ -1,0 +1,7 @@
+title: 【XFD】Ro2noki 2nd Mini Album『若年たまて箱』【ボーマス64】
+date: 2026-11-26
+type: project
+source: youtube-b_ojMeuxVNU
+auto: yes
+links:
+YouTube: https://www.youtube.com/watch?v=b_ojMeuxVNU
