@@ -1,0 +1,14 @@
+title: EQUAL
+date: 2026-12-23
+type: music
+description: ユプシロン
+title-orig: EQUAL (feat. BCNO)
+release: single
+tracks: ["EQUAL (feat. BCNO)"]
+genre: Alternative
+duration: 198
+copyright: ℗ それはまるで映画のような
+source: apple-6842378948
+auto: yes
+links:
+Apple Music: https://music.apple.com/jp/album/equal-feat-bcno-single/6842378948
